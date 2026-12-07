@@ -77,7 +77,7 @@ const listings = [
         isbn: "",
         course: "",
         professor: "",
-        seller: "Janet Fashion Designer",
+        seller: "Janet",
         description: "Custom made jacket with hand embroidered designs. Size small. Designed and made by me.",
         image: "🧥"
     }
@@ -331,7 +331,7 @@ if (sellForm) {
                 document.getElementById("item-course").value : "",
             professor: category === "Textbooks" ?
                 document.getElementById("item-professor").value : "",
-            seller: "Demo Student",
+            seller: currentStudent ? currentStudent.name : "Demo Student",
             image: categoryImages[category] || "📦"
         };
 
@@ -366,3 +366,538 @@ if (sellForm) {
 }
 
 console.log("Student Marketplace loaded");
+
+// Load registered student account
+
+let registeredStudent = null;
+
+try {
+    registeredStudent = JSON.parse(
+        localStorage.getItem("registeredStudent") || "null"
+    );
+} catch (error) {
+    console.log("Unable to load student account.");
+}
+
+// Load signed-in student
+
+let currentStudent = null;
+
+try {
+    currentStudent = JSON.parse(
+        localStorage.getItem("currentStudent") || "null"
+    );
+} catch (error) {
+    console.log("Unable to load current student.");
+}
+
+// Student registration
+
+const registerForm = document.getElementById("register-form");
+
+if (registerForm) {
+
+    registerForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("register-name").value.trim();
+
+        const email = document.getElementById("register-email")
+            .value.trim().toLowerCase();
+
+        const password = document.getElementById("register-password").value;
+
+        const confirmPassword = document.getElementById("confirm-password").value;
+
+        const status = document.getElementById("register-status");
+
+        // Validate student information
+
+        if (!name) {
+            status.textContent = "Please enter your name.";
+            return;
+        }
+
+        if (!email.endsWith(".edu")) {
+            status.textContent = "Please use a valid university email address.";
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            status.textContent = "Passwords do not match.";
+            return;
+        }
+
+        // Create simulated verified student account
+
+        const student = {
+            name: name,
+            email: email,
+            verified: true
+        };
+
+        try {
+            localStorage.setItem(
+                "registeredStudent",
+                JSON.stringify(student)
+            );
+
+            alert("Account created! Student verification simulated.");
+
+            window.location.href = "login.html";
+
+        } catch (error) {
+            status.textContent = "Unable to create account.";
+        }
+
+    });
+}
+
+// Student sign-in
+
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+
+    loginForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("login-email")
+            .value.trim().toLowerCase();
+
+        const status = document.getElementById("login-status");
+
+        if (!registeredStudent || email !== registeredStudent.email) {
+            status.textContent = "Account not found. Please register first.";
+            return;
+        }
+
+        try {
+            localStorage.setItem(
+                "currentStudent",
+                JSON.stringify(registeredStudent)
+            );
+
+            window.location.href = "index.html";
+
+        } catch (error) {
+            status.textContent = "Unable to sign in.";
+        }
+
+    });
+}
+
+// Update navigation for signed-in students
+
+if (currentStudent) {
+
+    const signInLink = document.querySelector(
+        'nav a[href="login.html"]'
+    );
+
+    const registerLink = document.querySelector(
+        'nav a[href="register.html"]'
+    );
+
+    if (signInLink) {
+        signInLink.textContent = currentStudent.name;
+        signInLink.href = "profile.html";
+    }
+
+    if (registerLink) {
+
+        registerLink.textContent = "Sign Out";
+        registerLink.href = "#";
+
+        registerLink.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            localStorage.removeItem("currentStudent");
+
+            window.location.href = "index.html";
+        });
+    }
+}
+
+// Student profiles and reviews
+
+const profileName = document.getElementById("profile-name");
+
+if (profileName) {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const sellerName = params.get("seller") ||
+        (currentStudent ? currentStudent.name : "Demo Student");
+
+    profileName.textContent = sellerName;
+
+    const isOwnProfile = currentStudent &&
+        sellerName === currentStudent.name;
+
+    const profileMessage = document.getElementById("profile-message");
+
+    profileMessage.href =
+        "messages.html?seller=" + encodeURIComponent(sellerName);
+
+    // Display listings belonging to this student
+
+    const studentListings = listings.filter(item =>
+        item.seller === sellerName
+    );
+
+    displayListings(studentListings);
+
+    // Sample reviews
+
+    const sampleReviews = [
+        {
+            seller: "Jerry",
+            reviewer: "Balthazar",
+            rating: 5,
+            comment: "Textbook was in great condition. Easy to meet up with."
+        },
+        {
+            seller: "Janet",
+            reviewer: "Jerry",
+            rating: 5,
+            comment: "Great quality and very friendly!"
+        },
+        {
+            seller: "Balthazar",
+            reviewer: "Janet",
+            rating: 4,
+            comment: "Good communication and fair pricing."
+        }
+    ];
+
+    let savedReviews = [];
+
+    try {
+        savedReviews = JSON.parse(
+            localStorage.getItem("studentReviews") || "[]"
+        );
+
+        if (!Array.isArray(savedReviews)) {
+            savedReviews = [];
+        }
+
+    } catch (error) {
+        console.log("Unable to load reviews.");
+    }
+
+    // Display reviews and calculate average rating
+
+    function displayReviews() {
+
+        const reviews = [...sampleReviews, ...savedReviews]
+            .filter(review => review.seller === sellerName);
+
+        const container = document.getElementById("review-container");
+        const ratingDisplay = document.getElementById("profile-rating");
+
+        container.innerHTML = "";
+
+        if (reviews.length === 0) {
+            container.textContent = "No reviews yet.";
+            ratingDisplay.textContent = "Not yet rated";
+            return;
+        }
+
+        const total = reviews.reduce(
+            (sum, review) => sum + review.rating, 0
+        );
+
+        const average = total / reviews.length;
+
+        ratingDisplay.textContent =
+            "★ " + average.toFixed(1) +
+            " / 5 (" + reviews.length + " reviews)";
+
+        reviews.forEach(review => {
+
+            const card = document.createElement("article");
+
+            card.className = "review-card";
+
+            card.innerHTML = `
+                <h4>${escapeHTML(review.reviewer)}</h4>
+
+                <p class="review-stars">
+                    ${"★".repeat(review.rating)}
+                    ${"☆".repeat(5 - review.rating)}
+                </p>
+
+                <p>${escapeHTML(review.comment)}</p>
+            `;
+
+            container.appendChild(card);
+        });
+    }
+
+    displayReviews();
+
+    // Submit a new review
+
+    const reviewForm = document.getElementById("review-form");
+
+    if (isOwnProfile) {
+        reviewForm.hidden = true;
+        profileMessage.hidden = true;
+    }
+
+    reviewForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const status = document.getElementById("review-status");
+
+        if (!currentStudent) {
+            status.textContent = "Please sign in to leave a review.";
+            return;
+        }
+
+        if (isOwnProfile) {
+            return;
+        }
+
+        const rating = Number(
+            document.getElementById("review-rating").value
+        );
+
+        const comment = document.getElementById("review-comment")
+            .value.trim();
+
+        if (!comment || !Number.isInteger(rating) ||
+            rating < 1 || rating > 5) {
+            status.textContent = "Please enter a rating and review.";
+            return;
+        }
+
+        const newReview = {
+            seller: sellerName,
+            reviewer: currentStudent.name,
+            rating: rating,
+            comment: comment
+        };
+
+        try {
+
+            const updatedReviews = [...savedReviews, newReview];
+
+            localStorage.setItem(
+                "studentReviews",
+                JSON.stringify(updatedReviews)
+            );
+
+            savedReviews = updatedReviews;
+
+            reviewForm.reset();
+
+            displayReviews();
+
+            status.textContent = "Review submitted successfully!";
+
+        } catch (error) {
+            status.textContent = "Unable to save review.";
+        }
+
+    });
+}
+
+// Student messaging
+
+const messageForm = document.getElementById("message-form");
+
+if (messageForm) {
+
+    const contacts = document.getElementById("student-contacts");
+    const chatName = document.getElementById("chat-name");
+    const chatMessages = document.getElementById("chat-messages");
+    const messageInput = document.getElementById("message-input");
+    const messageStatus = document.getElementById("message-status");
+
+    const params = new URLSearchParams(window.location.search);
+
+    let selectedStudent = null;
+    let savedMessages = [];
+
+    // Load saved messages
+
+    try {
+        savedMessages = JSON.parse(
+            localStorage.getItem("studentMessages") || "[]"
+        );
+
+        if (!Array.isArray(savedMessages)) {
+            savedMessages = [];
+        }
+
+    } catch (error) {
+        console.log("Unable to load messages.");
+    }
+
+    // Create a list of available students
+
+    const students = [...new Set(
+        listings.map(item => item.seller)
+    )].filter(student =>
+        !currentStudent || student !== currentStudent.name
+    );
+
+    messageInput.disabled = true;
+
+    // Display the selected conversation
+
+    function displayMessages() {
+
+        chatMessages.innerHTML = "";
+
+        if (!currentStudent) {
+            chatMessages.textContent =
+                "Please sign in to send and view messages.";
+            return;
+        }
+
+        const conversation = savedMessages.filter(message =>
+            (message.sender === currentStudent.name &&
+                message.recipient === selectedStudent) ||
+            (message.sender === selectedStudent &&
+                message.recipient === currentStudent.name)
+        );
+
+        if (conversation.length === 0) {
+            chatMessages.textContent =
+                "No messages yet. Start a conversation!";
+            return;
+        }
+
+        conversation.forEach(message => {
+
+            const bubble = document.createElement("div");
+
+            bubble.className = "message-bubble";
+
+            if (message.sender === currentStudent.name) {
+                bubble.classList.add("message-sent");
+            } else {
+                bubble.classList.add("message-received");
+            }
+
+            bubble.textContent = message.text;
+
+            chatMessages.appendChild(bubble);
+        });
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Select a student
+
+    function selectStudent(student) {
+
+        selectedStudent = student;
+
+        chatName.textContent = student;
+
+        document.getElementById("chat-verification").textContent =
+            "✓ Verified Student";
+
+        messageInput.disabled = !currentStudent;
+
+        messageStatus.textContent = "";
+
+        document.querySelectorAll(".contact-button").forEach(button => {
+            button.classList.toggle(
+                "selected",
+                button.dataset.student === student
+            );
+        });
+
+        displayMessages();
+    }
+
+    // Display available contacts
+
+    students.forEach(student => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "contact-button";
+        button.textContent = "👤 " + student;
+        button.dataset.student = student;
+
+        button.addEventListener("click", function() {
+            selectStudent(student);
+        });
+
+        contacts.appendChild(button);
+    });
+
+    // Open seller conversation from a listing or profile
+
+    const requestedSeller = params.get("seller");
+
+    if (requestedSeller && students.includes(requestedSeller)) {
+        selectStudent(requestedSeller);
+    } else if (students.length > 0) {
+        selectStudent(students[0]);
+    }
+
+    // Send a message
+
+    messageForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!currentStudent) {
+            messageStatus.textContent =
+                "Please sign in to send messages.";
+            return;
+        }
+
+        if (!selectedStudent) {
+            messageStatus.textContent =
+                "Please select a student.";
+            return;
+        }
+
+        const text = messageInput.value.trim();
+
+        if (!text) {
+            return;
+        }
+
+        const newMessage = {
+            sender: currentStudent.name,
+            recipient: selectedStudent,
+            text: text,
+            timestamp: Date.now()
+        };
+
+        try {
+
+            const updatedMessages = [...savedMessages, newMessage];
+
+            localStorage.setItem(
+                "studentMessages",
+                JSON.stringify(updatedMessages)
+            );
+
+            savedMessages = updatedMessages;
+
+            messageInput.value = "";
+
+            messageStatus.textContent = "";
+
+            displayMessages();
+
+        } catch (error) {
+            messageStatus.textContent = "Unable to save message.";
+        }
+
+    });
+}

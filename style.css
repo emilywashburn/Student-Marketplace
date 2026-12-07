@@ -7,6 +7,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
+    font-size: 14px;
     background-color: #222222;
     color: #ffffff;
     min-height: 100vh;
@@ -27,17 +28,17 @@ a {
 
 header {
     background-color: #757575;
-    padding: 20px 5%;
+    padding: 9px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 10px;
 }
 
 .logo {
     color: #98e8f5;
-    font-size: 26px;
+    font-size: 22px;
     font-weight: bold;
 }
 
@@ -45,7 +46,7 @@ nav {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 14px;
 }
 
 nav a:hover {
@@ -58,7 +59,7 @@ nav a:hover {
 .btn-dark,
 button {
     display: inline-block;
-    padding: 10px 16px;
+    padding: 8px 12px;
     border: none;
     border-radius: 5px;
     font-size: 14px;
@@ -90,19 +91,19 @@ button:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 65px 10%;
-    min-height: 380px;
-    gap: 40px;
+    padding: 32px 10%;
+    min-height: 50px;
+    gap: 28px;
 }
 
 .hero-content {
-    max-width: 550px;
+    max-width: 500px;
 }
 
 .hero h1 {
-    font-size: 48px;
+    font-size: 32px;
     line-height: 1.2;
-    margin: 0 0 20px;
+    margin: 0 0 14px;
 }
 
 .hero h1 span {
@@ -110,27 +111,27 @@ button:hover {
 }
 
 .hero p {
-    font-size: 18px;
+    font-size: 15px;
     line-height: 1.6;
     color: #dddddd;
 }
 
 .hero-image {
-    font-size: 160px;
+    font-size: 110px;
 }
 
 /* Search bar */
 
 .search-bar {
     display: flex;
-    gap: 10px;
-    margin-top: 25px;
+    gap: 8px;
+    margin-top: 17px;
 }
 
 .search-bar input {
     flex: 1;
     min-width: 0;
-    padding: 12px;
+    padding: 9px;
     border: none;
     border-radius: 5px;
     font-size: 14px;
@@ -141,14 +142,14 @@ button:hover {
 .features {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    padding: 50px 10%;
+    gap: 20px;
+    padding: 32px 10%;
 }
 
 .feature-card {
     background-color: #555555;
     border-radius: 12px;
-    padding: 30px;
+    padding: 20px;
     text-align: center;
     transition: background-color 0.2s;
 }
@@ -158,12 +159,12 @@ button:hover {
 }
 
 .feature-icon {
-    font-size: 48px;
-    margin-bottom: 15px;
+    font-size: 36px;
+    margin-bottom: 10px;
 }
 
 .feature-card h3 {
-    margin: 10px 0;
+    margin: 7px 0;
 }
 
 .feature-card p {
@@ -175,12 +176,12 @@ button:hover {
 
 footer {
     background-color: #757575;
-    padding: 25px 10%;
+    padding: 11px 10%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 12px;
 }
 
 footer p {
@@ -196,11 +197,11 @@ footer p {
     }
 
     .hero h1 {
-        font-size: 36px;
+        font-size: 28px;
     }
 
     .hero-image {
-        font-size: 100px;
+        font-size: 75px;
     }
 
     .features {
@@ -208,7 +209,7 @@ footer p {
     }
 
     nav {
-        gap: 12px;
+        gap: 10px;
     }
 }
 
@@ -221,15 +222,15 @@ nav .active {
 .browse-layout {
     display: flex;
     align-items: flex-start;
-    gap: 30px;
-    padding: 40px 5%;
+    gap: 20px;
+    padding: 28px 5%;
 }
 
 .filters {
     background-color: #353535;
     border-radius: 12px;
-    padding: 20px;
-    width: 220px;
+    padding: 14px;
+    width: 170px;
     flex-shrink: 0;
 }
 
@@ -238,12 +239,12 @@ nav .active {
 }
 
 .filters h4 {
-    margin-bottom: 10px;
+    margin-bottom: 7px;
 }
 
 .filters label {
     display: block;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     cursor: pointer;
 }
 
@@ -261,29 +262,29 @@ nav .active {
 }
 
 #result-count {
-    margin: 25px 0 15px;
+    margin: 17px 0 10px;
     font-weight: bold;
 }
 
 .listing-card {
     background-color: #353535;
     border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 15px;
+    padding: 14px;
+    margin-bottom: 10px;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 14px;
 }
 
 .listing-image {
     background-color: #555555;
     border-radius: 8px;
-    width: 120px;
-    height: 130px;
+    width: 85px;
+    height: 90px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 55px;
+    font-size: 40px;
     flex-shrink: 0;
 }
 
@@ -292,11 +293,11 @@ nav .active {
 }
 
 .listing-info h3 {
-    margin: 0 0 10px;
+    margin: 0 0 7px;
 }
 
 .listing-info p {
-    margin: 6px 0;
+    margin: 4px 0;
     color: #dddddd;
 }
 
@@ -309,7 +310,7 @@ nav .active {
     display: inline-block;
     border: 2px solid #98e8f5;
     border-radius: 5px;
-    padding: 10px 14px;
+    padding: 8px 10px;
     text-align: center;
 }
 
@@ -337,15 +338,15 @@ nav .active {
 
 .details-page {
     width: 100%;
-    max-width: 1100px;
+    max-width: 950px;
     margin: 0 auto;
-    padding: 40px 25px;
+    padding: 28px 18px;
 }
 
 .back-link {
     display: inline-block;
     color: #98e8f5;
-    margin-bottom: 25px;
+    margin-bottom: 17px;
 }
 
 .back-link:hover {
@@ -354,21 +355,21 @@ nav .active {
 
 .details-card {
     display: flex;
-    gap: 35px;
+    gap: 24px;
     background-color: #353535;
     border-radius: 12px;
-    padding: 30px;
+    padding: 21px;
 }
 
 .details-image {
     background-color: #555555;
     border-radius: 10px;
     width: 40%;
-    min-height: 350px;
+    min-height: 250px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 140px;
+    font-size: 100px;
 }
 
 .details-info {
@@ -381,7 +382,7 @@ nav .active {
 
 .details-price {
     color: #98e8f5;
-    font-size: 30px;
+    font-size: 24px;
     font-weight: bold;
 }
 
@@ -392,8 +393,8 @@ nav .active {
 .seller-card {
     background-color: #454545;
     border-radius: 8px;
-    padding: 20px;
-    margin-top: 25px;
+    padding: 14px;
+    margin-top: 17px;
 }
 
 .seller-card h3 {
@@ -408,8 +409,8 @@ nav .active {
 .seller-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
+    gap: 8px;
+    margin-top: 14px;
 }
 
 @media (max-width: 768px) {
@@ -419,8 +420,8 @@ nav .active {
 
     .details-image {
         width: 100%;
-        min-height: 250px;
-        font-size: 100px;
+        min-height: 180px;
+        font-size: 75px;
     }
 }
 
@@ -428,9 +429,9 @@ nav .active {
 
 .form-page {
     width: 100%;
-    max-width: 750px;
+    max-width: 600px;
     margin: 0 auto;
-    padding: 40px 25px;
+    padding: 28px 18px;
 }
 
 .form-page > p {
@@ -440,29 +441,29 @@ nav .active {
 
 .form-card {
     background-color: #353535;
-    padding: 30px;
+    padding: 21px;
     border-radius: 12px;
-    margin-top: 25px;
+    margin-top: 17px;
 }
 
 .form-card label {
     display: block;
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .form-card input,
 .form-card select,
 .form-card textarea {
     width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
+    padding: 9px;
+    margin-bottom: 13px;
     border: 1px solid #666666;
     border-radius: 5px;
     background-color: #454545;
     color: white;
     font-family: Arial, sans-serif;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .form-card input:focus,
@@ -477,8 +478,8 @@ nav .active {
 
 .form-card button {
     width: 100%;
-    padding: 14px;
-    margin-top: 10px;
+    padding: 10px;
+    margin-top: 7px;
 }
 
 .form-card a {
@@ -492,3 +493,205 @@ nav .active {
 #sell-status {
     color: #98e8f5;
 }
+
+/* Student profile page */
+
+.profile-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 18px;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #353535;
+    border-radius: 12px;
+    padding: 21px;
+}
+
+.profile-avatar {
+    background-color: #555555;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    flex-shrink: 0;
+}
+
+.profile-card h2 {
+    margin-top: 0;
+}
+
+#profile-rating {
+    color: #ffd166;
+    font-weight: bold;
+}
+
+.profile-section {
+    margin-top: 24px;
+}
+
+.review-card {
+    background-color: #353535;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.review-card h4 {
+    margin: 0 0 7px;
+}
+
+.review-stars {
+    color: #ffd166;
+}
+
+.review-card p {
+    line-height: 1.5;
+}
+
+#review-status {
+    color: #98e8f5;
+}
+
+@media (max-width: 768px) {
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Student messaging page */
+
+.messages-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 28px 18px;
+}
+
+.messages-layout {
+    display: flex;
+    gap: 14px;
+}
+
+.conversation-list {
+    width: 200px;
+    flex-shrink: 0;
+    background-color: #353535;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.conversation-list h3 {
+    margin-top: 0;
+}
+
+.contact-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background-color: #454545;
+    color: white;
+    padding: 11px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+}
+
+.contact-button:hover,
+.contact-button.selected {
+    background-color: #98e8f5;
+    color: #222222;
+}
+
+.chat-panel {
+    flex: 1;
+    min-width: 0;
+    background-color: #353535;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.chat-header {
+    border-bottom: 1px solid #666666;
+    padding-bottom: 15px;
+}
+
+.chat-header h2 {
+    margin: 0;
+}
+
+#chat-verification {
+    color: #98e8f5;
+    font-size: 14px;
+}
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 280px;
+    overflow-y: auto;
+    padding: 14px 0;
+}
+
+.message-bubble {
+    max-width: 75%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.message-sent {
+    align-self: flex-end;
+    background-color: #98e8f5;
+    color: #222222;
+}
+
+.message-received {
+    align-self: flex-start;
+    background-color: #555555;
+    color: white;
+}
+
+.message-form {
+    display: flex;
+    gap: 8px;
+}
+
+.message-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px;
+    background-color: #454545;
+    color: white;
+    border: 1px solid #666666;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+#message-status {
+    color: #98e8f5;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .messages-layout {
+        flex-direction: column;
+    }
+
+    .conversation-list {
+        width: 100%;
+    }
+}
+/* Compact page headings */
+main h1 { font-size: 26px; }
+main h2 { font-size: 21px; }
+main h3 { font-size: 17px; }
