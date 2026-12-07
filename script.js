@@ -9,11 +9,11 @@ const listings = [
         price: 45,
         condition: "Like New",
         category: "Textbooks",
-        isbn: "9780133943030",
+        isbn: "123456789",
         course: "Software Engineering II",
         professor: "Professor Smith",
         seller: "Jerry",
-        description: "Used for one semester. No writing or highlighting.",
+        description: "Bought new. Used for one semester. No writing or highlighting.",
         image: "📘"
     },
     {
@@ -22,7 +22,7 @@ const listings = [
         price: 60,
         condition: "Good",
         category: "Textbooks",
-        isbn: "9781119800361",
+        isbn: "0123456789",
         course: "Operating Systems",
         professor: "Dr. Jones",
         seller: "Jerry",
@@ -31,29 +31,29 @@ const listings = [
     },
     {
         id: 3,
-        title: "Introduction to Algorithms",
+        title: "Intro to database",
         price: 55,
         condition: "Like New",
         category: "Textbooks",
-        isbn: "9780262046305",
-        course: "Data Structures",
+        isbn: "2345678901",
+        course: "Intro to Databases",
         professor: "Professor Johnson",
         seller: "Balthazar",
-        description: "Excellent condition.",
+        description: "",
         image: "📗"
     },
     {
         id: 4,
-        title: "Database System Concepts",
-        price: 35,
-        condition: "Good",
-        category: "Textbooks",
-        isbn: "9780078022159",
-        course: "Introduction to Databases",
-        professor: "Professor Williams",
-        seller: "Jerry",
-        description: "Previously used for a database course.",
-        image: "📙"
+        title: "Mens Jacket",
+        price: 50,
+        condition: "New",
+        category: "Clothing",
+        isbn: "",
+        course: "",
+        professor: "",
+        seller: "Janet",
+        description: "Custom made jacket with hand embriodered design. Size large. Designed and made by me.",
+        image: "🧥"
     },
     {
         id: 5,
@@ -83,6 +83,32 @@ const listings = [
     }
 ];
 
+// Load listings created by users
+
+let savedListings = [];
+
+try {
+    const stored = JSON.parse(
+        localStorage.getItem("userListings") || "[]"
+    );
+
+    if (Array.isArray(stored)) {
+        savedListings = stored;
+    }
+} catch (error) {
+    console.log("Unable to load saved listings.");
+}
+
+listings.push(...savedListings);
+
+// Prevent user-entered text from being interpreted as HTML
+
+function escapeHTML(value) {
+    const element = document.createElement("div");
+    element.textContent = String(value);
+    return element.innerHTML;
+}
+
 // Display marketplace listings
 
 function displayListings(items) {
@@ -104,19 +130,23 @@ function displayListings(items) {
         card.className = "listing-card";
 
         card.innerHTML = `
-            <div class="listing-image">${item.image}</div>
-
-            <div class="listing-info">
-                <h3>${item.title}</h3>
-                <p>
-                    <span class="listing-price">$${item.price}</span>
-                    - ${item.condition}
-                </p>
-                <p>${item.course}</p>
-                <p>Seller: ${item.seller}</p>
+            <div class="listing-image">
+                ${escapeHTML(item.image)}
             </div>
 
-            <a href="listing.html?id=${item.id}"
+            <div class="listing-info">
+                <h3>${escapeHTML(item.title)}</h3>
+                <p>
+                    <span class="listing-price">
+                        $${Number(item.price).toFixed(2)}
+                    </span>
+                    - ${escapeHTML(item.condition)}
+                </p>
+                <p>${escapeHTML(item.course)}</p>
+                <p>Seller: ${escapeHTML(item.seller)}</p>
+            </div>
+
+            <a href="listing.html?id=${Number(item.id)}"
                 class="btn-outline">View Details</a>
         `;
 
@@ -176,8 +206,6 @@ if (browseSearch) {
     filterListings();
 }
 
-console.log("Student Marketplace loaded");
-
 // Display individual listing details
 
 const listingDetails = document.getElementById("listing-details");
@@ -193,36 +221,43 @@ if (listingDetails) {
             <div class="details-card">
 
                 <div class="details-image">
-                    ${item.image}
+                    ${escapeHTML(item.image)}
                 </div>
 
                 <div class="details-info">
 
-                    <h1>${item.title}</h1>
+                    <h1>${escapeHTML(item.title)}</h1>
 
                     <p class="details-price">
-                        $${item.price.toFixed(2)}
+                        $${Number(item.price).toFixed(2)}
                     </p>
 
-                    <p><strong>Condition:</strong> ${item.condition}</p>
-                    <p><strong>Category:</strong> ${item.category}</p>
+                    <p>
+                        <strong>Condition:</strong>
+                        ${escapeHTML(item.condition)}
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        ${escapeHTML(item.category)}
+                    </p>
 
                     ${item.isbn ?
-                        `<p><strong>ISBN:</strong> ${item.isbn}</p>` : ""}
+                        `<p><strong>ISBN:</strong> ${escapeHTML(item.isbn)}</p>` : ""}
 
                     ${item.course ?
-                        `<p><strong>Course:</strong> ${item.course}</p>` : ""}
+                        `<p><strong>Course:</strong> ${escapeHTML(item.course)}</p>` : ""}
 
                     ${item.professor ?
-                        `<p><strong>Professor:</strong> ${item.professor}</p>` : ""}
+                        `<p><strong>Professor:</strong> ${escapeHTML(item.professor)}</p>` : ""}
 
                     <h3>Description</h3>
-                    <p>${item.description}</p>
+                    <p>${escapeHTML(item.description)}</p>
 
                     <div class="seller-card">
                         <h3>About the Seller</h3>
 
-                        <p>${item.seller}</p>
+                        <p>${escapeHTML(item.seller)}</p>
 
                         <p class="verified-label">
                             ✓ Verified Student
@@ -249,3 +284,85 @@ if (listingDetails) {
         listingDetails.textContent = "Listing not found.";
     }
 }
+
+// Create a new marketplace listing
+
+const sellForm = document.getElementById("sell-form");
+
+if (sellForm) {
+
+    const categoryInput = document.getElementById("item-category");
+    const textbookFields = document.getElementById("textbook-fields");
+    const sellStatus = document.getElementById("sell-status");
+
+    // Show additional fields when Textbooks is selected
+
+    textbookFields.hidden = categoryInput.value !== "Textbooks";
+
+    categoryInput.addEventListener("change", function() {
+        textbookFields.hidden = categoryInput.value !== "Textbooks";
+    });
+
+    // Handle listing submission
+
+    sellForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const category = categoryInput.value;
+
+        const categoryImages = {
+            Textbooks: "📚",
+            Supplies: "✏️",
+            Clothing: "👕",
+            Other: "📦"
+        };
+
+        const newListing = {
+            id: Date.now(),
+            title: document.getElementById("item-title").value.trim(),
+            price: Number(document.getElementById("item-price").value),
+            condition: document.getElementById("item-condition").value,
+            category: category,
+            description: document.getElementById("item-description").value.trim(),
+            isbn: category === "Textbooks" ?
+                document.getElementById("item-isbn").value : "",
+            course: category === "Textbooks" ?
+                document.getElementById("item-course").value : "",
+            professor: category === "Textbooks" ?
+                document.getElementById("item-professor").value : "",
+            seller: "Demo Student",
+            image: categoryImages[category] || "📦"
+        };
+
+        // Validate listing information
+
+        if (!newListing.title || !newListing.description) {
+            sellStatus.textContent = "Please complete all required fields.";
+            return;
+        }
+
+        if (!Number.isFinite(newListing.price) || newListing.price < 0) {
+            sellStatus.textContent = "Please enter a valid price.";
+            return;
+        }
+
+        // Save the new listing
+
+        try {
+            const updatedListings = [...savedListings, newListing];
+
+            localStorage.setItem(
+                "userListings",
+                JSON.stringify(updatedListings)
+            );
+
+            window.location.href = "browse.html";
+
+        } catch (error) {
+            sellStatus.textContent = "Unable to save listing.";
+        }
+    });
+}
+
+console.log("Student Marketplace loaded");

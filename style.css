@@ -423,3 +423,72 @@ nav .active {
         font-size: 100px;
     }
 }
+
+/* Shared form styling */
+
+.form-page {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+.form-page > p {
+    color: #dddddd;
+    line-height: 1.5;
+}
+
+.form-card {
+    background-color: #353535;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.form-card label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #666666;
+    border-radius: 5px;
+    background-color: #454545;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+    outline: 2px solid #98e8f5;
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+.form-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+}
+
+.form-card a {
+    color: #98e8f5;
+}
+
+.form-card a:hover {
+    text-decoration: underline;
+}
+
+#sell-status {
+    color: #98e8f5;
+}
